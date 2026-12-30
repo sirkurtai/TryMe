@@ -8,7 +8,7 @@
 <title>Duvar</title>
 <script>
 // Her açılışta en yeni sürüm: surum.json farklıysa sayfa yeni adresle bir kez yeniden açılır.
-window.SURUM = '1';
+window.SURUM = '2';
 fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
   const u = new URL(location.href);
   if (j.surum !== SURUM && u.searchParams.get('v') !== j.surum) { u.searchParams.set('v', j.surum); location.replace(u); }
@@ -118,9 +118,9 @@ input[type=number]{width:120px;min-height:48px;background:var(--zemin);border:1p
     <div class="sira"><button class="ana" data-kapat>Kapat</button></div>
   </section>
 </div>
-<script src="lib/qrcode.js?v=1"></script>
-<script src="siluet.js?v=1"></script>
-<script src="baglanti.js?v=1"></script>
-<script src="uygulama.js?v=1"></script>
+<script src="lib/qrcode.js?v=2"></script>
+<script src="siluet.js?v=2"></script>
+<script src="baglanti.js?v=2"></script>
+<script src="uygulama.js?v=2"></script>
 </body>
 </html>

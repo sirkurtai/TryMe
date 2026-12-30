@@ -1,7 +1,7 @@
 // İki cihazı buluşturur: kısa mesajlar şifreli olarak herkese açık MQTT sunucularından geçer,
 // görüntü WebRTC ile cihazlar arasında doğrudan gider.
 (() => {
-  const SUNUCULAR = window.DUVAR_SUNUCU || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  const SUNUCULAR = window.DUVAR_SUNUCU || ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
   const BUZ = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] };
   const YZ = new TextEncoder(), OK = new TextDecoder();
   const rasgele = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
