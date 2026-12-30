@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex">
+<title>Duvar</title>
+<script>
+// Her açılışta en yeni sürüm: surum.json farklıysa sayfa yeni adresle bir kez yeniden açılır.
+window.SURUM = '1';
+fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
+  const u = new URL(location.href);
+  if (j.surum !== SURUM && u.searchParams.get('v') !== j.surum) { u.searchParams.set('v', j.surum); location.replace(u); }
+}).catch(() => {});
+</script>
+<style>
+:root{--zemin:#14181b;--yuz:#20262a;--cizgi:#39434a;--yazi:#f3f1ea;--soluk:#a9b2b6;--ana:#ffb627;--anayazi:#241a00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--zemin);color:var(--yazi);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--yuz);border:1px solid var(--cizgi);border-radius:12px;min-height:48px;padding:8px 14px;font-weight:600}
+button:active{background:#2c343a}
+button.ana{background:var(--ana);border-color:var(--ana);color:var(--anayazi)}
+button[aria-pressed=true]{border-color:var(--ana);box-shadow:inset 0 0 0 1px var(--ana)}
+button:focus-visible,input:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+[hidden]{display:none!important}
+#giris{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px 40px}
+#giris h1{font-size:34px;line-height:1.1;margin:0 0 6px;letter-spacing:-.5px}
+#giris p{color:var(--soluk);margin:0 0 22px}
+.rol{display:block;width:100%;text-align:left;padding:18px;margin:0 0 12px;font-size:19px}
+.rol small{display:block;font-weight:400;font-size:15px;margin-top:3px;opacity:.85}
+.kod{display:flex;gap:8px;margin:0 0 26px}
+.kod input{flex:1;min-width:0;background:var(--yuz);border:1px solid var(--cizgi);border-radius:12px;padding:0 14px;min-height:52px;font-size:20px;letter-spacing:3px;text-transform:uppercase;-webkit-user-select:text;user-select:text}
+#giris ol{padding-left:22px;color:var(--soluk);margin:0 0 18px}#giris li{margin:6px 0}
+.surum{font-size:13px;color:var(--soluk)}
+#sahne{position:fixed;inset:0;overflow:hidden;background:#000;touch-action:none}
+#video{position:absolute;left:0;top:0;transform-origin:0 0;object-fit:fill;background:#000}
+#cizim,#mercek{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
+#mercek{width:170px;height:170px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px #000a;pointer-events:none}
+#ust{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));display:flex;gap:8px;align-items:center;pointer-events:none}
+#ust button{pointer-events:auto;min-height:44px;background:#14181bd9}
+#durum{background:#14181bd9;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.3;flex:0 1 auto}
+#durum i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e2574c;margin-right:7px}#durum.iyi i{background:#4fc27a}#durum.bekle i{background:var(--ana)}
+#alt{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px calc(8px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));pointer-events:none}
+#alt button{pointer-events:auto;background:#14181be6;font-size:15px;padding:8px 12px}#alt button.ana{background:var(--ana)}
+.panel{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88%;overflow:auto;touch-action:pan-y;background:var(--yuz);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.panel h2{margin:0 0 12px;font-size:21px}
+.panel p{color:var(--soluk);margin:8px 0}
+.sira{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.sira>button{flex:1;background:var(--zemin)}.sira>button.ana{background:var(--ana)}
+label.a{display:block;margin:0 0 14px}label.a span{display:block;margin-bottom:6px}
+input[type=range]{width:100%;height:32px;accent-color:var(--ana)}
+input[type=number]{width:120px;min-height:48px;background:var(--zemin);border:1px solid var(--cizgi);border-radius:12px;padding:0 12px;font-size:19px;-webkit-user-select:text;user-select:text}
+#onizleme{display:block;width:100%;height:230px;background:#e9e6de;border-radius:12px;margin:0 0 14px}
+.renk{width:48px;flex:none!important;padding:0;background-clip:padding-box!important}
+#olcu{background:var(--zemin);border-radius:12px;padding:12px;margin:0 0 14px;font-variant-numeric:tabular-nums}
+#qr{display:block;background:#fff;border-radius:14px;padding:14px;margin:0 auto 10px;width:230px;height:230px}
+#kodyazi{text-align:center;font-size:30px;font-weight:700;letter-spacing:5px;margin:0 0 6px}
+#bildiri{position:absolute;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);width:min(92%,460px);background:#fff;color:#1a1a1a;border-radius:12px;padding:12px 14px;font-size:15px;box-shadow:0 4px 18px #0008}
+</style>
+</head>
+<body>
+<main id="giris">
+  <h1>Duvar</h1>
+  <p>Sabit duran cihaz duvarı çeker, elindeki cihaz silüeti duvarın üstünde canlı gösterir.</p>
+  <button class="rol ana" id="rolKamera">Bu cihaz kamera olacak<small>Sehpaya konacak cihaz (iPad)</small></button>
+  <button class="rol" id="rolEkran">Bu cihaz ekran olacak<small>Çizerken elinde tutacağın cihaz (iPhone)</small></button>
+  <div class="kod" id="kodAlani" hidden><input id="kodGir" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KOD" aria-label="iPad'deki kod"><button class="ana" id="baglan">Bağlan</button></div>
+  <ol>
+    <li>iPad'i duvarın tamamını görecek şekilde sabitle.</li>
+    <li>iPad'de “kamera” seç, çıkan kareyi iPhone kamerasıyla okut.</li>
+    <li>Silüeti duvardaki bantlara oturt, <b>Kilitle</b>'ye bas ve çiz.</li>
+  </ol>
+  <p class="surum">Görüntü cihazlar arasında doğrudan gider, hiçbir yere kaydedilmez.<br>Sürüm <span id="surumYazi"></span></p>
+</main>
+
+<div id="sahne" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <canvas id="cizim"></canvas>
+  <canvas id="mercek" width="340" height="340" hidden></canvas>
+  <div id="ust"><button id="cik">Çık</button><div id="durum" role="status"><i></i><span></span></div><span style="flex:1"></span><button id="qrAc" hidden>Bağla</button></div>
+  <div id="bildiri" role="alert" hidden></div>
+  <div id="alt">
+    <button data-m="ayar" id="bSiluet">Silüet</button>
+    <button data-m="ayar" id="bKucult" aria-label="Küçült">−</button>
+    <button data-m="ayar" id="bBuyut" aria-label="Büyüt">+</button>
+    <button data-m="ayar" id="bGeri">Geri al</button>
+    <button data-m="ayar" id="bKilitle" class="ana">Kilitle</button>
+    <button data-m="ciz" id="bAc">Kilidi aç</button>
+    <button data-m="ciz" id="bGizle" aria-pressed="false">Gizle</button>
+    <button id="bGorunum">Görünüm</button>
+    <button id="bTumu" hidden>Tümünü göster</button>
+  </div>
+  <section class="panel" id="pQr" hidden>
+    <h2>Elindeki cihazı bağla</h2>
+    <canvas id="qr" width="460" height="460"></canvas>
+    <div id="kodyazi"></div>
+    <p>iPhone'un kamerasıyla kareyi okut, çıkan linke dokun. Olmazsa aynı sayfayı aç, “ekran” seç ve kodu yaz. İki cihaz aynı Wi-Fi'da ya da iPhone'un kişisel erişim noktasında olsun.</p>
+    <div class="sira"><button id="yeniKod">Yeni kod</button><button class="ana" data-kapat>Kapat</button></div>
+  </section>
+  <section class="panel" id="pSiluet" hidden>
+    <h2>Silüet</h2>
+    <canvas id="onizleme" width="1000" height="460"></canvas>
+    <div class="sira"><button id="resimSec">Resim seç</button><button id="ters" aria-pressed="false">Tersine çevir</button></div>
+    <input type="file" id="dosya" accept="image/*" hidden>
+    <label class="a" id="esikAlani"><span>Koyuluk sınırı</span><input type="range" id="esik" min="10" max="245" value="128"></label>
+    <label class="a"><span>Duvardaki yükseklik (cm)</span><input type="number" id="boy" inputmode="numeric" min="20" max="3000"></label>
+    <div id="olcu"></div>
+    <div class="sira"><button data-kapat>Vazgeç</button><button class="ana" id="siluetTamam">Kullan</button></div>
+  </section>
+  <section class="panel" id="pGorunum" hidden>
+    <h2>Görünüm</h2>
+    <div class="sira" id="stil"><button data-v="hat">Çizgi</button><button data-v="ikisi">Çizgi + dolgu</button><button data-v="dolu">Dolgu</button></div>
+    <div class="sira" id="renk"></div>
+    <label class="a"><span>Çizgi kalınlığı</span><input type="range" id="kalin" min="1" max="8" step="0.5"></label>
+    <label class="a"><span>Dolgu koyuluğu</span><input type="range" id="saydam" min="10" max="90"></label>
+    <div class="sira"><button id="izgara" aria-pressed="false">Ölçü işaretleri (+)</button></div>
+    <div class="sira"><button class="ana" data-kapat>Kapat</button></div>
+  </section>
+</div>
+<script src="lib/qrcode.js?v=1"></script>
+<script src="siluet.js?v=1"></script>
+<script src="baglanti.js?v=1"></script>
+<script src="uygulama.js?v=1"></script>
+</body>
+</html>
