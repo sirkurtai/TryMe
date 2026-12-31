@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>101 Okey</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+:root{--t:min(calc((100vw - 12px)/11),54px,calc(100vh/16));--s:min(calc((100vw - 40px)/13),34px)}
+body{background:#0f4a5c;color:#f4fbfc;font:15px/1.35 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{border:0;font:600 15px system-ui;color:inherit;border-radius:10px;min-height:44px;padding:0 8px}button:disabled{opacity:.4}
+/* Masa: karşıda Ali, solda Mehmet, sağda Zeynep, altta sen. Atılan taşlar köşelerde */
+#saha{flex:1;min-height:0;display:grid;grid-template-columns:var(--y) minmax(0,1fr) var(--y);grid-template-rows:auto minmax(0,1fr);background:#0a3645;--y:clamp(66px,12vw,104px)}
+.kose{display:flex;align-items:center;justify-content:center;padding:5px 0}
+.kisi{display:flex;align-items:center;justify-content:center;gap:2px 8px;text-align:center;border:2px solid transparent;border-radius:12px;margin:4px 1px;font-size:14px;line-height:1.25;min-width:0}
+.kisi.yan{flex-direction:column;align-self:center;padding:8px 0}.kisi.ust{justify-self:center;padding:2px 14px;text-align:left}
+.kisi.sira{border-color:#ffd24a;background:#14586b}
+.kisi svg{width:38px;height:38px;flex:none}.kisi b{display:block}.kisi small{display:block;font-size:13px;color:#b9dbe4;white-space:nowrap}.kisi em{font-style:normal;color:#ffd24a;display:block;font-size:13px;min-height:16px}
+.kisi.ust em{display:inline;margin-left:6px}
+.tas{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff6df;border-radius:15%/12%;box-shadow:inset 0 -3px 0 #d9c49a;font-weight:800;line-height:1;position:relative;width:var(--s);height:calc(var(--s)*1.36);font-size:calc(var(--s)*.62);flex:none}
+.tas::after{content:"";width:.28em;height:.28em;border-radius:50%;background:currentColor;margin-top:.16em}
+.r0{color:#d3202c}.r1{color:#17171c}.r2{color:#1460c8}.r3{color:#c97a00}.tas.sahte{color:#17803d}.tas.sahte::after{display:none}
+.tas.ok{background:#ffe37a;box-shadow:inset 0 -3px 0 #d3a92c,0 0 0 2px #ff8a00}
+.bos{width:var(--s);height:calc(var(--s)*1.36);border:2px dashed #5f98a8;border-radius:5px;flex:none}
+#masa{min-height:0;overflow:hidden;background:#12586d;border-radius:14px;box-shadow:inset 0 0 0 3px #8a5427;padding:8px;display:flex;flex-wrap:wrap;gap:calc(var(--s)*.26);align-content:flex-start;justify-content:center}
+#masa p{margin:auto;text-align:center;color:#c5e4ec;max-width:300px}
+.per{flex:none;display:flex;gap:1px;padding:calc(var(--s)*.09);border-radius:6px;min-height:0;background:#0a3645;border:2px solid transparent}.per.uyar{border-color:#ffd24a}
+#orta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;background:#0a3645}
+.yer{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:13px;background:none;padding:2px;border:2px solid transparent;font-weight:500}.yer.etkin{border-color:#ffd24a;background:#14586b}
+.deste{width:var(--s);height:calc(var(--s)*1.36);border-radius:5px;background:#d9c49a;color:#3a2c10;font-weight:800;display:flex;align-items:center;justify-content:center}
+#bant{display:flex;align-items:center;gap:8px;height:46px;padding:0 6px;background:#0a3645}#ben{flex:none;padding:2px 10px;margin:0;text-align:left}#mesaj{flex:1;min-width:0;font-weight:600;line-height:1.25;max-height:38px;overflow:hidden}
+#dug{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 6px 6px;background:#0a3645}#dug button{background:#1d6d84}#dug .ana:not(:disabled){background:#ffd24a;color:#2a2205}
+#ist{display:grid;grid-template-columns:repeat(11,var(--t));justify-content:center;gap:3px 0;background:#8a5427;padding:5px 0 7px;touch-action:none}
+#ist>div{height:calc(var(--t)*1.3);padding:0 1px;border-bottom:3px solid #6a3d18}
+#ist .tas{width:100%;height:100%;font-size:calc(var(--t)*.6);touch-action:none}
+#ist .sec .tas{transform:translateY(-6px);outline:3px solid #ffd24a}#ist .yeni .tas{outline:2px solid #35d07f}#ist .per1 .tas{background:#e3f7d9}
+#hay{position:fixed;z-index:9;pointer-events:none;width:var(--t);height:calc(var(--t)*1.32);font-size:calc(var(--t)*.6);opacity:.93}
+#pen{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:14px;z-index:8}#pen>div{background:#0a3645;border-radius:14px;padding:18px;width:100%;max-width:420px;max-height:100%;overflow-y:auto}
+#pen h1{font-size:24px;margin-bottom:10px}#pen table{width:100%;border-collapse:collapse;margin-bottom:14px}#pen td,#pen th{padding:8px 4px;border-top:1px solid #2b6577;text-align:right}#pen td:first-child,#pen th:first-child{text-align:left}#pen thead th{border:0;font-size:13px;color:#b9dbe4}
+#pen li{margin-bottom:7px}#pen ul{padding-left:18px;margin-bottom:14px}#pen button{width:100%;background:#1d6d84;margin-top:8px;min-height:48px}#pen .ana{background:#ffd24a;color:#2a2205}.uc{display:flex;gap:8px}#pen h2{font-size:17px;margin:14px 0 2px}#pen .uc [data-is=sev][aria-pressed=true]{background:#f4fbfc;color:#0a3645}
+#masa .tas{font-size:calc(var(--s)*.78);height:calc(var(--s)*1.16);letter-spacing:-.04em;box-shadow:inset 0 -2px 0 #d9c49a}#masa .tas.ok{box-shadow:inset 0 -2px 0 #d3a92c,0 0 0 1.5px #ff8a00}#masa .tas::after{display:none}
+/* Yatay telefon: masa solda, ıstaka sağda */
+@media (orientation:landscape) and (max-height:480px){:root{--t:min(calc((50vw - 14px)/11),calc((100vh - 208px)/5.4));--s:26px}body{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr}#saha{grid-area:1/1/5/2;--y:66px}#orta,#bant,#dug,#ist{grid-column:2}#ist{align-content:center}}
+</style></head><body>
+<div id="saha"><div class="kose" id="a2"></div><div class="kisi ust" id="k2"></div><div class="kose" id="a1"></div><div class="kisi yan" id="k3"></div><div id="masa"></div><div class="kisi yan" id="k1"></div></div><div id="orta"></div><div id="bant"><div class="kisi" id="ben"></div><p id="mesaj" aria-live="polite"></p></div><div id="dug"></div><div id="ist"></div>
+<div id="pen" hidden><div id="penic"></div></div>
+<script>
+//KURAL
+// Taş no 0..105: 0-103 → tür = no>>1 (renk*13 + sayı-1), 104/105 sahte okey
+let S;
+const KOL=11,SAT=4,YER=KOL*SAT; // ıstaka: 4 sıra, 11 sütun
+const AD=['Sen','Zeynep','Ali','Mehmet'],RENKAD=['kırmızı','siyah','mavi','sarı'];
+const tur=i=>i>=104?S.ok:i>>1,rn=i=>tur(i)/13|0,sy=i=>tur(i)%13+1,okeyMi=i=>i<104&&(i>>1)===S.ok;
+const tasAd=i=>okeyMi(i)?'okey':RENKAD[rn(i)]+' '+sy(i);
+const son=a=>a[a.length-1],cikar=(a,i)=>{const k=a.indexOf(i);if(k>=0)a.splice(k,1);return k>=0};
+// Taş listesini per yap: {tip:'seri'|'grup', t:[sıralı taşlar], c,b veya n, deger}; olmazsa null
+function perYap(ids){const L=ids.length;if(L<3||L>13)return null;const R=ids.filter(i=>!okeyMi(i)),J=ids.filter(okeyMi);let en=null;if(!R.length)return null;
+  if(L<=4&&R.every(i=>sy(i)===sy(R[0]))&&new Set(R.map(rn)).size===R.length)en={tip:'grup',n:sy(R[0]),t:[...R,...J],deger:sy(R[0])*L};
+  if(R.every(i=>rn(i)===rn(R[0]))&&new Set(R.map(sy)).size===R.length){const n=R.map(sy),lo=Math.min(...n),hi=Math.max(...n),b=Math.min(lo,14-L);
+    if(b>=1&&b+L-1>=hi){const j=J.slice(),t=[];let d=0;for(let v=b;v<b+L;v++){d+=v;t.push(R.find(i=>sy(i)===v)??j.shift())}if(!en||d>en.deger)en={tip:'seri',c:rn(R[0]),b,t,deger:d}}}
+  return en}
+// Elden en yüksek toplamlı perleri bul
+function coz(ids){const J=ids.filter(okeyMi),by=Array.from({length:52},()=>[]);for(const i of ids)if(!okeyMi(i))by[(sy(i)-1)*4+rn(i)].push(i);
+  const cnt=by.map(a=>a.length),memo=new Map();
+  const f=(i,j)=>{while(i<52&&!cnt[i])i++;if(i>=52)return{v:0,s:null};let key=i+'.'+j+'.';for(let q=i;q<52;q++)key+=cnt[q];const m=memo.get(key);if(m)return m;
+    cnt[i]--;let en={...f(i,j)};const c=i&3,n=(i>>2)+1;
+    for(let L=3;L<=5;L++){const b=Math.min(n,14-L);let g=n-b;const al=[];for(let v=n+1;v<b+L;v++){const q=(v-1)*4+c;if(cnt[q])al.push(q);else g++}if(g>j)continue;
+      for(const q of al)cnt[q]--;const r=f(i,j-g);for(const q of al)cnt[q]++;let d=0;for(let v=b;v<b+L;v++)d+=v;const v=r.v+d*100+L;if(v>en.v)en={v,s:{q:[i,...al],g,son:r.s}}}
+    const di=[];for(let c2=c+1;c2<4;c2++)if(cnt[(n-1)*4+c2])di.push((n-1)*4+c2);
+    for(let mk=0;mk<1<<di.length;mk++){const al=di.filter((_,x)=>mk>>x&1);for(const L of[3,4]){const g=L-1-al.length;if(g<0||g>j)continue;for(const q of al)cnt[q]--;const r=f(i,j-g);for(const q of al)cnt[q]++;const v=r.v+n*L*100+L;if(v>en.v)en={v,s:{q:[i,...al],g,son:r.s}}}}
+    cnt[i]++;memo.set(key,en);return en};
+  const per=[],kalan=ids.slice(),jj=J.slice(),bb=by.map(a=>a.slice());let toplam=0;
+  for(let s=f(0,J.length).s;s;s=s.son){const p=perYap([...s.q.map(q=>bb[q].pop()),...jj.splice(0,s.g)]);per.push(p);toplam+=p.deger;p.t.forEach(i=>cikar(kalan,i))}
+  return{toplam,per,kalan}}
+function ciftler(ids){const g={},J=ids.filter(okeyMi),out=[],tek=[];for(const i of ids)if(!okeyMi(i))(g[tur(i)]??=[]).push(i);
+  for(const a of Object.values(g)){while(a.length>1)out.push([a.pop(),a.pop()]);if(a.length)tek.push(a[0])}
+  tek.sort((a,b)=>sy(b)-sy(a));while(J.length&&tek.length)out.push([tek.shift(),J.pop()]);return out.map(t=>({tip:'cift',t,deger:0}))}
+// Taş masadaki pere işler mi: 'son','bas','grup' ya da okeyle değiş {deg:sıra}
+function isler(p,i){if(p.tip==='cift')return null;const L=p.t.length;
+  if(p.tip==='seri'){const e=p.b+L-1;if(okeyMi(i))return e<13?'son':p.b>1?'bas':null;if(rn(i)!==p.c)return null;const n=sy(i);if(n===e+1)return'son';if(n===p.b-1)return'bas';if(n>=p.b&&n<=e&&okeyMi(p.t[n-p.b]))return{deg:n-p.b};return null}
+  if(okeyMi(i))return L<4?'grup':null;if(sy(i)!==p.n||p.t.some(x=>!okeyMi(x)&&rn(x)===rn(i)))return null;if(L<4)return'grup';const k=p.t.findIndex(okeyMi);return k<0?null:{deg:k}}
+const islerYer=i=>S.masa.findIndex(p=>isler(p,i));
+const at=(p,i)=>{cikar(S.el[p],i);if(p===0){const k=S.yer.indexOf(i);if(k>=0)S.yer[k]=null}if(S.zor===i)S.zor=null};
+const koy=(p,i)=>{S.el[p].push(i);if(p===0){S.yer[S.yer.indexOf(null)]=i;S.yeniTas=i}};
+function isle(p,k,i){const per=S.masa[k],y=per&&isler(per,i);if(!y||!S.acik[p]||(S.el[p].length<2&&!y.deg&&y.deg!==0))return false;
+  at(p,i);if(y==='bas'){per.t.unshift(i);per.b--}else if(typeof y==='string')per.t.push(i);else{const o=per.t[y.deg];per.t[y.deg]=i;koy(p,o)}return true}
+function ac(p,perler,cift){for(const x of perler){x.t.forEach(i=>at(p,i));S.masa.push(x)}if(!S.acik[p]){S.acik[p]=cift?2:1;S.acTur[p]=S.no}}
+// Dengeli dağıtım: dört elin de sayı ortalaması 6,5 ile 7,5 arasında olana dek yeniden karılır; kimse kayrılmaz
+const elOrt=e=>{const n=e.filter(i=>!okeyMi(i)).map(sy);return n.reduce((a,b)=>a+b,0)/n.length};
+function dagit(){for(let q=0;q<400;q++){kar();if(S.el.every(e=>Math.abs(elOrt(e)-7)<=.5))return}}
+function kar(){const d=[...Array(106).keys()];for(let i=105;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+  const g=d.findIndex(i=>i<104);S.gos=d.splice(g,1)[0];const k=S.gos>>1;S.ok=(k/13|0)*13+(k%13+1)%13;
+  const bas=S.elNo%4;S.el=[0,1,2,3].map(p=>d.splice(0,p===bas?22:21));S.yer=Array(YER).fill(null);S.el[0].forEach((i,q)=>S.yer[q]=i);
+  Object.assign(S,{deste:d,atik:[[],[],[],[]],masa:[],acik:[0,0,0,0],acTur:[0,0,0,0],ceza:[0,0,0,0],no:1,sira:bas,evre:'oyna',zor:null,yeniTas:null,bitti:null,mesaj:bas?AD[bas]+' başlıyor':'Sen başlıyorsun. 22 taşın var, bir taş at.'})}
+const yeniOyun=(n,sev=3)=>{S={v:1,sev,elNo:0,elSay:n,puan:[0,0,0,0]};dagit()};
+const onceki=p=>(p+3)%4;
+function bitir(kazanan,okeyle){let kat=1;if(kazanan>=0){if(okeyle)kat*=2;if(S.acTur[kazanan]===S.no)kat*=2;if(S.acik[kazanan]===2)kat*=2}
+  const e=[0,1,2,3].map(p=>(p===kazanan?-101*kat:!S.acik[p]?202*kat:S.el[p].reduce((a,i)=>a+(okeyMi(i)?101:sy(i)),0)*(S.acik[p]===2?2:1)*kat)+S.ceza[p]);
+  e.forEach((x,p)=>S.puan[p]+=x);S.evre='bitti';S.bitti={kazanan,e,kat,okeyle:!!okeyle,ceza:S.ceza.slice()}}
+function cek(p){if(!S.deste.length){bitir(-1);return false}koy(p,S.deste.pop());S.evre='oyna';return true}
+function yandanAl(p){const t=S.atik[onceki(p)].pop();koy(p,t);S.zor=t;S.evre='oyna'}
+function tasAt(p,i){const bit=S.el[p].length===1,ok=okeyMi(i);let c='';if(!bit){if(ok){S.ceza[p]+=101;c='okey attı, 101 ceza'}else if(islerYer(i)>=0){S.ceza[p]+=101;c='işleyen taş attı, 101 ceza'}}
+  at(p,i);S.atik[p].push(i);S.yeniTas=null;if(bit){bitir(p,ok);return}
+  S.sira=(p+1)%4;S.no++;S.evre='cek';if(!S.deste.length){bitir(-1);return}
+  S.mesaj=c?`${AD[p]} ${c}`:S.sira===0?'Sıra sende: desteden çek ya da yandan al.':`Sıra: ${AD[S.sira]}`}
+// Bilgisayar oyuncuları. Seviye yalnız gözden kaçırma ihtimalini değiştirir; hiçbiri başkasının elini görmez
+const KACIR=[null,{yan:.75,ac:.5,per:.45,isle:.6,at:24},{yan:.35,ac:.2,per:.2,isle:.3,at:9},{yan:0,ac:0,per:0,isle:0,at:0}];
+const kac=k=>Math.random()<KACIR[S.sev||3][k];
+function botCek(p){const e=S.el[p],t=son(S.atik[onceki(p)]);
+  if(t!==undefined&&!kac('yan')){const h=[...e,t];let al=false;
+    if(!S.acik[p]){const r=coz(h);if(r.toplam>=101&&r.kalan.length&&!r.kalan.includes(t))al=true;else if(r.toplam<101){const c=ciftler(h);al=c.length>=5&&c.some(x=>x.t.includes(t))&&c.length*2<h.length}}
+    else if(islerYer(t)>=0&&!okeyMi(t))al=true;else if(S.acik[p]===1){const r=coz(h);al=r.kalan.length>0&&!r.kalan.includes(t)}
+    if(al){yandanAl(p);return true}}
+  return cek(p)}
+function botOyna(p){const e=S.el[p],mecbur=S.zor!==null;let acti=false;
+  if(!S.acik[p]&&(mecbur||!kac('ac'))){const r=coz(e);if(r.toplam>=101){let q=r.per;if(!r.kalan.length){const s=q.slice().sort((a,b)=>a.deger-b.deger)[0];q=r.toplam-s.deger>=101?q.filter(x=>x!==s):[]}if(q.length){ac(p,q);acti=true}}
+    else{const c=ciftler(e);if(c.length>=5&&c.length*2<e.length){ac(p,c,true);acti=true}}}
+  if(S.acik[p]){if(S.zor!==null){const k=islerYer(S.zor);if(k>=0)isle(p,k,S.zor)}
+    const perYok=!mecbur&&!acti&&kac('per'),gormez=new Set(e.filter(()=>kac('isle')));
+    for(let d=true,g=0;d&&g<40;g++){d=false;const L=perYok?[]:S.acik[p]===1?coz(e).per:ciftler(e);for(const x of L)if(e.length-x.t.length>=1){ac(p,[x]);d=true}
+      for(const i of e.slice())if(!okeyMi(i)&&!gormez.has(i)&&e.length>1){const k=islerYer(i);if(k>=0&&isle(p,k,i)){d=true;break}}}}
+  let en=null,ep=1e9;const tut=new Set(e.length>1?coz(e).per.flatMap(x=>x.t):[]);
+  for(const i of e){let v=(S.acik[p]?-sy(i):sy(i)*.4)+Math.random()*KACIR[S.sev||3].at;if(okeyMi(i))v+=900;else if(islerYer(i)>=0)v+=600;if(tut.has(i))v+=300;
+    for(const o of e)if(o!==i&&!okeyMi(o)){const d=Math.abs(sy(o)-sy(i));if(rn(o)===rn(i))v+=d===1?16:d===2?8:0;else if(!d)v+=14}if(v<ep){ep=v;en=i}}
+  return{at:en,acti}}
+//KURAL SONU
+const $=i=>document.getElementById(i);let sev=2,sec=null,uyari=null,zaman=0,sur=null,bekle=false;
+const kaydet=()=>{const v=JSON.stringify(S);window.name=v;parent.postMessage({oyun:'okey101',kayit:v,suruyor:!!S&&S.evre!=='son'},'*')};
+const tasH=(i,ek='')=>`<span class="tas ${i>=104?'sahte':'r'+rn(i)} ${okeyMi(i)?'ok':''} ${ek}">${i>=104?'★':sy(i)}</span>`;
+// Istakada yan yana duran taşları perlere böl
+function dizili(){const per=[];for(let r=0;r<SAT;r++){let g=[];for(let c=0;c<=KOL;c++){const i=c<KOL?S.yer[r*KOL+c]:null;if(i!==null&&i!==undefined){g.push(i);continue}
+    const n=g.length,en=[{d:0,s:null}];for(let b=1;b<=n;b++){en[b]=en[b-1];for(let L=3;L<=Math.min(13,b);L++){const p=perYap(g.slice(b-L,b));if(p&&en[b-L].d+p.deger>en[b].d)en[b]={d:en[b-L].d+p.deger,s:{p,son:en[b-L].s}}}}
+    for(let s=en[n].s;s;s=s.son)per.push(s.p);g=[]}}return per}
+// Gruplar üstten, aralarında boşlukla; ayrılan taşlar en alttan, renkler arasında boşlukla dizilir
+function yerlestir(gr,kalan){const sat=Array.from({length:SAT},()=>[]),tek=kalan.slice();
+  for(const g of gr.slice().sort((a,b)=>b.length-a.length)){let r=sat.find(x=>x.length+(x.length?1:0)+g.length<=KOL);if(r){if(r.length)r.push(null);r.push(...g)}else if(r=sat.find(x=>x.length+g.length<=KOL))r.push(...g);else tek.push(...g)}
+  const bos=sat.filter(x=>!x.length).length,renk=[];for(const i of tek){const b=son(renk);b&&!okeyMi(i)&&!okeyMi(b[0])&&rn(b[0])===rn(i)?b.push(i):renk.push([i])}
+  const dok=ara=>{const L=[[]];for(const g of renk){let r=son(L);if(r.length&&r.length+ara+g.length>KOL&&L.length<bos){r=[];L.push(r)}if(r.length&&ara)r.push(null);for(const i of g){if(r.length>=KOL){r=[];L.push(r)}r.push(i)}}return L};
+  let L=dok(1);if(L.length>bos)L=dok(0);
+  if(!tek.length);else if(L.length<=bos&&L.every(x=>x.length<=KOL))L.forEach((x,k)=>sat[SAT-L.length+k]=x);
+  else{const y=sat.flatMap(x=>[...x,...Array(KOL-x.length).fill(null)]);for(const i of tek.reverse())y[y.lastIndexOf(null)]=i;S.yer=y;S.yeniTas=null;return}
+  S.yer=sat.flatMap(x=>[...x,...Array(KOL-x.length).fill(null)]);S.yeniTas=null}
+const sirala=a=>a.sort((x,y)=>okeyMi(y)-okeyMi(x)||rn(x)-rn(y)||sy(x)-sy(y));
+function ciz(){if(sur?.hay){bekle=true;return}if(!S){return}
+  const ben=S.sira===0&&(S.evre==='cek'||S.evre==='oyna'),per=S.acik[0]===2?[]:dizili(),top=per.reduce((a,p)=>a+p.deger,0),cf=S.acik[0]===1?[]:ciftler(S.el[0]);
+  const kisi=(p,e)=>{e.classList.toggle('sira',S.sira===p&&S.evre!=='bitti');e.innerHTML=(p?`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${['','#a8508a','#3d7fc4','#c97a2b'][p]}"/><circle cx="20" cy="15.500" r="7" fill="#ffe3c4"/><path d="M6.500 34.500c2-8 8-10 13.500-10s11.500 2 13.500 10A20 20 0 0 1 20 40a20 20 0 0 1-13.500-5.500z" fill="#ffffffd0"/></svg>`:'')+`<div><b>${AD[p]}${p?'':` <small style="display:inline">Puan ${S.puan[0]}</small>`}</b>${p===2?`<small>${S.el[p].length} taş, puan ${S.puan[p]}<em>${S.acik[p]?(S.acik[p]===2?'Çift açtı':'Açtı'):''}</em></small>`:p?`<small>${S.el[p].length} taş</small><small>Puan ${S.puan[p]}</small><em>${S.acik[p]?(S.acik[p]===2?'Çift açtı':'Açtı'):''}</em>`:`<small>${S.el[0].length} taş</small>`}</div>`};
+  kisi(1,$('k1'));kisi(2,$('k2'));kisi(3,$('k3'));kisi(0,$('ben'));for(const p of[1,2])$('a'+p).innerHTML=S.atik[p].length?tasH(son(S.atik[p])):'<span class="bos"></span>';
+  const m=$('masa');m.innerHTML=S.masa.length?S.masa.map((p,k)=>`<button class="per ${ben&&sec!==null&&S.acik[0]&&S.evre==='oyna'&&isler(p,sec)?'uyar':''}" data-per="${k}">${p.t.map(i=>tasH(i)).join('')}</button>`).join(''):'<p>Masada henüz per yok. Açmak için perlerinin toplamı en az 101 olmalı ya da 5 çiftin olmalı.</p>';sigdir();
+  const ya=son(S.atik[3]),be=son(S.atik[0]);
+  $('orta').innerHTML=`<button class="yer ${ben&&S.evre==='cek'&&ya!==undefined?'etkin':''}" data-is="yan">${ya!==undefined?tasH(ya):'<span class="bos"></span>'}Yandan al</button><button class="yer ${ben&&S.evre==='cek'?'etkin':''}" data-is="cek"><span class="deste">${S.deste.length}</span>Desteden çek</button><div class="yer">${tasH(S.gos)}Gösterge</div><button class="yer ${ben&&S.evre==='oyna'?'etkin':''}" data-is="at">${be!==undefined?tasH(be):'<span class="bos"></span>'}Taş at</button>`;
+  $('mesaj').textContent=S.mesaj;const o=ben&&S.evre==='oyna';
+  const a=S.acik[0]?`Per aç`:`Seri aç ${top}`;
+  $('dug').innerHTML=`<button data-is="seri">Seri diz</button><button data-is="ciftd">Çift diz</button>`+(S.zor!==null&&o?'<button data-is="iade">Geri ver</button>':S.acik[0]===2?`<button class="ana" data-is="cac" ${o&&cf.length?'':'disabled'}>Çift aç${cf.length?' '+cf.length:''}</button>`:`<button class="ana" data-is="ac" ${o&&(S.acik[0]?per.length:top>=101)?'':'disabled'}>${a}</button>`)+
+    (S.zor!==null&&o&&S.acik[0]!==2&&(S.acik[0]?per.length:top>=101)?`<button class="ana" data-is="ac">${a}</button>`:(S.acik[0]===2?S.zor!==null&&cf.length:cf.length>=5)&&o?`<button class="ana" data-is="cac">Çift aç ${cf.length}</button>`:'<button data-is="menu">Menü</button>');
+  const pt=new Set(per.flatMap(p=>p.t));
+  $('ist').innerHTML=S.yer.map((i,k)=>`<div data-yer="${k}" class="${i!==null&&i===sec?'sec':''} ${i!==null&&i===S.yeniTas?'yeni':''} ${pt.has(i)?'per1':''}">${i===null?'':tasH(i)}</div>`).join('');
+}
+// Masa hiç kaymaz: bütün perler sığana kadar taşlar küçülür (yalnız masa ya da ekran değişince ölçülür)
+let olcu='';function sigdir(){const m=$('masa'),z=S.masa.map(p=>p.t.length).join()+'|'+m.clientWidth+'x'+m.clientHeight;if(z===olcu||!m.clientHeight)return;olcu=z;
+  let a=7,b=Math.min(34,m.clientWidth/9.5);const dene=s=>{m.style.setProperty('--s',s+'px');return m.scrollHeight<=m.clientHeight+1&&m.scrollWidth<=m.clientWidth+1};
+  if(dene(b))return;for(let q=0;q<7;q++){const o=(a+b)/2;if(dene(o))a=o;else b=o}dene(a)}
+const de=t=>{S.mesaj=t;ciz()};
+function adim(){clearTimeout(zaman);kaydet();ciz();if(S.evre==='bitti')return sonucGoster();if(S.sira===0)return;
+  zaman=setTimeout(()=>{const p=S.sira;if(S.evre==='cek'){const n=S.deste.length;if(botCek(p)&&S.deste.length===n)S.mesaj=AD[p]+' yandan aldı';return adim()}
+    const r=botOyna(p);if(r.acti){S.mesaj=`${AD[p]} ${S.acik[p]===2?'çift':'seri'} açtı`;ciz()}zaman=setTimeout(()=>{tasAt(p,r.at);adim()},r.acti?1300:350)},S.evre==='cek'?650:450)}
+const ad=i=>{const a=tasAd(i);return a[0].toLocaleUpperCase('tr')+a.slice(1)};
+function cekBen(yan){if(S.sira!==0||S.evre!=='cek')return;if(yan&&!S.atik[3].length)return;sec=null;
+  if(yan){yandanAl(0);S.mesaj=`${ad(S.zor)} aldın. ${S.acik[0]?'Bu taşı per yap ya da işle.':'Bu taşla açman gerekiyor.'} Olmazsa Geri ver.`}else if(cek(0))S.mesaj=`${ad(S.yeniTas)} çektin. ${S.acik[0]?S.acik[0]===2?'İşle, çift aç ya da taş at.':'İşle, per aç ya da taş at.':'Aç ya da bir taş at.'}`;adim()}
+function atBen(i){if(S.sira!==0)return;if(S.evre!=='oyna')return de('Önce taş çek.');if(i===null)return de('Önce ıstakadan bir taş seç.');
+  if(S.zor!==null)return de(`Yandan aldığın ${tasAd(S.zor)} elinde duruyor. Kullan ya da Geri ver.`);
+  if(S.el[0].length>1&&uyari!==i&&(okeyMi(i)||islerYer(i)>=0)){uyari=i;sec=i;return de((okeyMi(i)?'Okey atarsan':'Bu taş masaya işliyor, atarsan')+' 101 ceza. Yine de atmak için bir daha dokun.')}
+  uyari=null;sec=null;tasAt(0,i);adim()}
+function isleBen(k,i){if(S.sira!==0||S.evre!=='oyna')return;if(i===null)return de('Önce ıstakadan bir taş seç.');if(!S.acik[0])return de('İşlemek için önce açman gerekiyor.');
+  if((k<0||!isler(S.masa[k],i))&&!okeyMi(i)){const u=islerYer(i);if(u>=0)k=u}
+  const y=k>=0&&isler(S.masa[k],i);if(!y)return de(k<0?'Bu taş masadaki perlere uymuyor.':'Bu taş o pere uymuyor.');if(!isle(0,k,i))return de('Son taşını atarak bitirmelisin.');sec=null;S.mesaj=typeof y==='object'?'Yerdeki okeyi aldın.':'Taşı işledin.';adim()}
+function acBen(cift){if(S.sira!==0||S.evre!=='oyna')return;let L=cift?ciftler(S.el[0]):dizili();
+  if(S.zor!==null&&!L.some(x=>x.t.includes(S.zor)))return de(`Yandan aldığın ${tasAd(S.zor)} perlerin içinde değil.`);
+  if(L.reduce((a,x)=>a+x.t.length,0)>=S.el[0].length){if(!cift||L.length<(S.acik[0]?2:6))return de('Atmak için bir taş ayır: bir taşı perden çıkar.');L=L.slice(0,-1);if(S.zor!==null&&!L.some(x=>x.t.includes(S.zor)))return de('Atmak için bir taş ayır.')}
+  const t=L.reduce((a,x)=>a+x.deger,0),ilk=!S.acik[0];ac(0,L,cift);sec=null;S.mesaj=ilk?(cift?`${L.length} çiftle açtın.`:`${t} ile açtın.`)+' Şimdi taş at.':'Masaya açtın. Şimdi taş at.';adim()}
+function iade(){const t=S.zor;at(0,t);S.atik[3].push(t);S.zor=null;S.yeniTas=null;S.evre='cek';sec=null;S.mesaj='Taşı geri verdin. Desteden çek.';adim()}
+const pencere=h=>{$('penic').innerHTML=h;$('pen').hidden=false};
+const tablo=e=>`<table><thead><tr><th>Oyuncu</th>${e?'<th>Bu el</th>':''}<th>Toplam</th></tr></thead>${[0,1,2,3].sort((a,b)=>S.puan[a]-S.puan[b]).map(p=>`<tr><td>${AD[p]}</td>${e?`<td>${e[p]>0?'+':''}${e[p]}</td>`:''}<td><b>${S.puan[p]}</b></td></tr>`).join('')}</table>`;
+function sonucGoster(){const b=S.bitti,sonEl=S.elNo+1>=S.elSay,ilk=[0,1,2,3].sort((x,y)=>S.puan[x]-S.puan[y])[0];
+  pencere(`<h1>${sonEl?(ilk===0?'Oyunu kazandın!':'Oyunu '+AD[ilk]+' kazandı'):b.kazanan<0?'Deste bitti':b.kazanan===0?'Eli bitirdin!':AD[b.kazanan]+' bitirdi'}</h1><p style="margin-bottom:10px">${b.kazanan>=0&&b.okeyle?'Okeyle bitti. ':''}${b.kat>1?`Puanlar ${b.kat} katı. `:''}${S.elNo+1}. el / ${S.elSay}. En düşük puan kazanır.</p>${tablo(b.e)}<button class="ana" data-is="${sonEl?'basla':'sonraki'}">${sonEl?'Yeni oyun':'Sonraki el'}</button>`)}
+const KURAL=`<ul><li>Yan yana dizdiğin perlerin toplamı 101 olunca <b>Seri aç</b>, 5 çiftin olunca <b>Çift aç</b> düğmesi yanar.</li><li>Seri: aynı renk ardışık en az 3 taş. 13'ten sonra 1 gelmez. Grup: aynı sayı, farklı renk 3 ya da 4 taş.</li><li>Göstergenin bir üstü okeydir, sarı zeminle görünür. ★ sahte okeydir, okeyin gerçek sayısı yerine geçer.</li><li>Yandan aldığın taşı o turda kullanman gerekir.</li><li>Açtıktan sonra taşı seçip masadaki pere dokunarak işlersin. Okeyin yerindeki gerçek taş sendeyse okeyi alırsın.</li><li>İşleyen taşı ya da okeyi atmak 101 ceza.</li><li>Bitiren −101 alır, açmayan 202, açan elindeki taşların toplamını yazar. Elde kalan okey 101 sayılır, çift açanınki iki katı yazılır.</li><li>Okeyle, çiftle ya da açtığın turda bitirmek puanları ikiye katlar.</li></ul>`;
+const seviye=()=>`<h2>Botlar</h2><div class="uc">${['Kolay','Orta','Zor'].map((x,i)=>`<button data-is="sev" data-n="${i+1}" aria-pressed="${sev===i+1}">${x}</button>`).join('')}</div>`;
+function giris(){pencere(`<h1>101 Okey</h1><p>3 bota karşı, katlamasız.</p>${seviye()}<h2>Kaç el? Dokununca başlar</h2><div class="uc">${[1,3,5,9].map(n=>`<button class="ana" data-is="el" data-n="${n}">${n}</button>`).join('')}</div>${S?'<button data-is="kapat">Vazgeç</button>':''}<h2 style="font-size:18px;margin:16px 0 8px">Kurallar</h2>${KURAL}`)}
+function menu(){pencere(`<h1>${S.elNo+1}. el / ${S.elSay}</h1>${tablo()}${seviye()}<button class="ana" data-is="kapat">Oyuna dön</button><button data-is="kural">Kurallar</button><button data-is="basla">Yeni oyun</button>`)}
+const IS={sev:d=>{sev=+d.dataset.n;for(const b of document.querySelectorAll('[data-is=sev]'))b.setAttribute('aria-pressed',b===d);if(d.closest('#pen').querySelector('[data-is=kapat].ana')&&S){S.sev=sev;kaydet()}},cek:()=>cekBen(false),yan:()=>cekBen(true),at:()=>atBen(sec),seri:()=>{const r=coz(S.el[0]);yerlestir(r.per.map(p=>p.t),sirala(r.kalan));ciz();kaydet()},
+  ciftd:()=>{const c=ciftler(S.el[0]),k=S.el[0].slice();c.forEach(x=>x.t.forEach(i=>cikar(k,i)));yerlestir(c.map(x=>x.t).sort((a,b)=>rn(a[0])-rn(b[0])||sy(a[0])-sy(b[0])),sirala(k));ciz();kaydet()},
+  ac:()=>acBen(false),cac:()=>acBen(true),iade,menu,basla:giris,kural:()=>pencere('<h1>Kurallar</h1>'+KURAL+'<button class="ana" data-is="menu">Tamam</button>'),kapat:()=>$('pen').hidden=true,
+  el:d=>{$('pen').hidden=true;yeniOyun(+d.dataset.n,sev);sec=null;IS.seri();adim()},sonraki:()=>{$('pen').hidden=true;S.elNo++;dagit();sec=null;IS.seri();adim()}};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-is]');if(d&&!d.disabled){IS[d.dataset.is](d);return}const p=e.target.closest('[data-per]');if(p)isleBen(+p.dataset.per,sec);else if(sec!==null&&S.acik[0]&&e.target.closest('#masa'))isleBen(-1,sec)});
+function tasi(i,k){const q=S.yer.indexOf(i);if(q===k)return;const v=S.yer[k];
+  if(v===null){S.yer[q]=null;S.yer[k]=i}else{ // araya sok: en yakın boşluğa doğru kaydır
+    S.yer[q]=null;const r=k-k%KOL;let b=-1;for(let d=1;d<KOL&&b<0;d++)for(const z of[k+d,k-d])if(z>=r&&z<r+KOL&&S.yer[z]===null){b=z;break}
+    if(b<0){S.yer[q]=v;S.yer[k]=i}else{if(b>k)for(let z=b;z>k;z--)S.yer[z]=S.yer[z-1];else for(let z=b;z<k;z++)S.yer[z]=S.yer[z+1];S.yer[k]=i}}
+  S.yeniTas=null;ciz();kaydet()}
+// Istaka: dokun-seç, sürükle-bırak
+$('ist').addEventListener('pointerdown',e=>{const d=e.target.closest('[data-yer]');if(!d||sur)return;e.preventDefault();sur={k:+d.dataset.yer,i:S.yer[+d.dataset.yer],x:e.clientX,y:e.clientY,id:e.pointerId}});
+addEventListener('pointermove',e=>{if(!sur||e.pointerId!==sur.id||sur.i===null)return;if(!sur.hay){if(Math.hypot(e.clientX-sur.x,e.clientY-sur.y)<8)return;const g=document.createElement('div');g.innerHTML=tasH(sur.i);sur.hay=g.firstChild;sur.hay.id='hay';document.body.append(sur.hay);$('ist').children[sur.k].style.opacity=.25}
+  sur.hay.style.left=e.clientX-sur.hay.offsetWidth/2+'px';sur.hay.style.top=e.clientY-sur.hay.offsetHeight*.75+'px'});
+const birak=(e,iptal)=>{if(!sur||e.pointerId!==sur.id)return;const s=sur;sur=null;s.hay?.remove();
+  if(iptal){ciz();return}
+  if(!s.hay){if(s.i!==null){sec=sec===s.i?null:s.i;uyari=null;ciz()}else if(sec!==null){const q=sec;sec=null;tasi(q,s.k);ciz()}return}
+  sec=null;const h=document.elementFromPoint(e.clientX,e.clientY),y=h?.closest('[data-yer]'),p=h?.closest('[data-per]');
+  if(bekle){bekle=false}ciz();if(y)tasi(s.i,+y.dataset.yer);else if(h?.closest('[data-is=at]'))atBen(s.i);else if(p)isleBen(+p.dataset.per,s.i);else if(h?.closest('#masa'))isleBen(-1,s.i)};
+addEventListener('pointerup',e=>birak(e));addEventListener('pointercancel',e=>birak(e,true));
+document.addEventListener('gesturestart',e=>e.preventDefault());
+try{const v=JSON.parse(window.name);if(v?.v===1&&v.el?.length===4){S=v;if(S.yer.length!==YER)S.yer=Array.from({length:YER},(_,k)=>k%KOL<10&&k<KOL*3?S.yer[(k/KOL|0)*10+k%KOL]??null:null)}}catch{}
+if(S){sev=S.sev||3;adim()}else giris();
+parent.postMessage({hazir:1},'*');
+</script></body></html>
