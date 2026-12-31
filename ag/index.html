@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store"><meta name="robots" content="noindex">
+<title>OKBA ağ testi</title>
+<style>
+  body{margin:0;background:#0b1530;color:#eef3ff;font:17px/1.45 -apple-system,sans-serif}
+  main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+  h1{margin:0 0 4px;font-size:26px;color:#ffc21a}
+  p{color:#a9b6d6;margin:0 0 14px;font-size:15px}
+  label{font-size:14px;color:#a9b6d6}
+  input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border-radius:10px;border:1px solid #2d4170;background:#071027;color:#fff;margin:4px 0 12px}
+  button{width:100%;font-size:19px;font-weight:800;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#ffc21a,#ff9d00);color:#1a1200}
+  button:disabled{opacity:.5}
+  .row{display:flex;gap:10px;align-items:flex-start;background:#111f45;border:1px solid #233a6e;border-radius:12px;padding:12px;margin-top:10px}
+  .ic{font-size:22px;width:28px;text-align:center}
+  .t{font-weight:800}.s{font-size:14px;color:#a9b6d6}
+  #sonuc{margin-top:16px;padding:14px;border-radius:12px;font-weight:800;font-size:18px;display:none}
+  .iyi{background:#0f3d2a;border:1px solid #3fd58a}.kotu{background:#3d1414;border:1px solid #ff6b6b}
+  a{color:#18e0ff}
+  .ver{margin-top:22px;font-size:12px;color:#6d7ea8;text-align:center}
+</style></head>
+<body><main>
+<h1>OKBA ağ testi</h1>
+<p>Telefon, TV kutusuyla aynı Wi-Fi'dayken aç. Kutunun adresini TV ekranından yaz, "Testi başlat"a bas. Sonucun ekran görüntüsünü Claude'a at.</p>
+<label>TV kutusunun adresi (TV'de yazan sayılar)</label>
+<input id="ip" inputmode="decimal" autocomplete="off" placeholder="192.168.10.209">
+<button id="go" onclick="basla()">Testi başlat</button>
+<div id="list"></div>
+<div id="sonuc"></div>
+<div class="ver">Sürüm 1</div>
+</main>
+<script>
+// Her deneme, adrese bağlanmaya çalışır ve ne kadar sürdüğünü ölçer:
+//  "açıldı"      → sayfa geldi
+//  "cevap verdi" → cihaz bağlantıya hemen cevap verdi (sayfa açılmasa da cihaz orada)
+//  "cevap yok"   → 6 saniye hiç cevap gelmedi (cihaz görünmüyor ya da ağ engelliyor)
+const q = new URLSearchParams(location.search);
+const ipIn = document.getElementById('ip');
+ipIn.value = q.get('ip') || localStorage.getItem('okbaIp') || '';
+function dene(url, ms) {
+  return new Promise(res => {
+    const t0 = performance.now(), ac = new AbortController();
+    const zaman = setTimeout(() => ac.abort(), ms);
+    fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ac.signal })
+      .then(() => { clearTimeout(zaman); res({ durum: 'açıldı', ms: Math.round(performance.now() - t0) }); })
+      .catch(e => {
+        clearTimeout(zaman);
+        const sure = Math.round(performance.now() - t0);
+        // aynı ağdaki bir cihaz bağlantıya hemen (1,5 saniyeden kısa) karşılık verir; geç gelen hata da "cevap yok"tur
+        res({ durum: e.name !== 'AbortError' && sure < 1500 ? 'cevap verdi' : 'cevap yok', ms: sure, hata: e.name === 'AbortError' ? '' : e.name + ': ' + e.message });
+      });
+  });
+}
+function satir(ad, r, aciklama) {
+  const ok = r.durum !== 'cevap yok';
+  const d = document.createElement('div'); d.className = 'row';
+  d.innerHTML = `<div class="ic">${r.durum === 'açıldı' ? '✅' : ok ? '🟡' : '❌'}</div><div><div class="t">${ad}: ${r.durum} (${r.ms} ms)</div><div class="s">${aciklama}${r.hata ? '<br>' + r.hata : ''}</div></div>`;
+  document.getElementById('list').appendChild(d);
+}
+async function basla() {
+  const ip = ipIn.value.trim().replace(/^https?:\/\//, '').replace(/[:\/].*$/, '');
+  if (!/^\d+\.\d+\.\d+\.\d+$/.test(ip)) { alert('TV ekranındaki adresi yaz, örneğin 192.168.10.209'); return; }
+  localStorage.setItem('okbaIp', ip);
+  const modem = ip.split('.').slice(0, 3).join('.') + '.1';
+  const ad = ip.replace(/\./g, '-') + '.local-ip.sh';
+  const b = document.getElementById('go'); b.disabled = true; b.textContent = 'Deneniyor…';
+  document.getElementById('list').innerHTML = ''; const s = document.getElementById('sonuc'); s.style.display = 'none';
+  const net = await dene('https://www.gstatic.com/generate_204?' + Date.now(), 6000);
+  satir('1. İnternet', net, 'Telefonun internete çıkıp çıkmadığı');
+  const mod = await dene('https://' + modem + '/?' + Date.now(), 6000);
+  satir('2. Modem (' + modem + ')', mod, 'Telefonun bu ağdaki modeme ulaşıp ulaşmadığı');
+  const kutu = await dene('https://' + ip + ':8443/?' + Date.now(), 6000);
+  satir('3. TV kutusu (' + ip + ')', kutu, 'Telefonun kutuyu görüp görmediği (sertifika uymadığı için "cevap verdi" yeterli)');
+  const kar = await dene('https://' + ad + ':8443/api/state?cid=agtesti&' + Date.now(), 8000);
+  satir('4. Karaoke adresi', kar, ad + ':8443');
+  let msg, iyi = false;
+  if (kar.durum === 'açıldı') { iyi = true; msg = '✅ Telefon karaoke adresine ulaşıyor. TV\'deki QR\'ı yeniden okut.'; }
+  else if (kutu.durum !== 'cevap yok') msg = '🟡 Kutu görünüyor ama karaoke adı bu ağda çalışmıyor' + (net.durum === 'cevap yok' ? ' (internet yok).' : ' (ağ bu adı engelliyor).');
+  else if (mod.durum !== 'cevap yok') msg = '❌ Modem cevap veriyor ama kutu vermiyor: bu ağ telefonların kutuya ulaşmasını engelliyor ya da kutu başka bir ağa bağlı.';
+  else msg = '❌ Telefon bu ağdaki hiçbir cihaza ulaşamıyor: VPN ya da iCloud Özel Geçiş açık olabilir veya ağ cihazların birbirini görmesini engelliyor.';
+  s.className = iyi ? 'iyi' : 'kotu'; s.textContent = msg; s.style.display = 'block';
+  b.disabled = false; b.textContent = 'Testi yeniden başlat';
+}
+</script>
+</body></html>
