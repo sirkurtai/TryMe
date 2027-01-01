@@ -1,0 +1,7 @@
+<resources>
+    <string name="notification_channel">Telefon yansıtma</string>
+    <string name="notification_title">Reels TV</string>
+    <string name="notification_text">Telefon ekranını bekliyor</string>
+    <string name="notification_pin_title">Bağlantı kodu</string>
+    <string name="notification_pin_text">Kod: %1$s</string>
+</resources>

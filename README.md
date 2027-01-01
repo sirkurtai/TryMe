@@ -4,6 +4,7 @@ Yeni çalışmalar burada şekillenir; %80 civarına gelince kendi deposuna taş
 | Klasör | Ne | Durum |
 |---|---|---|
 | `duvar/` | Sabit iPad'in kamerasını iPhone'a yansıtıp silüeti duvarın üstünde gösterir | Sürüm 2, gerçek cihazda denenecek |
+| `reels-tv/` | TV kutusu için telefon ekranı yansıtma, yatay/dikey (GPLv3). APK `reels-apk` dalında | Sürüm 1.0.3, gerçek iPhone ile denenecek |
 | `safak/` | Şafak sayacı: harita, harcırah, batak, satranç, 101; ana ekrana eklenir, internetsiz çalışır | Sürüm 1 |
 
 Depo herkese açıktır: anahtar, şifre veya kişisel bilgi konmaz. Kullanılan hazır kütüphaneler dosya olarak depoda durur (`duvar/lib/qrcode.js`, MIT).
