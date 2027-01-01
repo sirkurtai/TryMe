@@ -5,3 +5,6 @@ make() { ffmpeg -y -loglevel error -f lavfi -i "color=$3:s=$2:r=30:d=$4" -f lavf
 phone() { ffmpeg -y -loglevel error -i $1 -an -c:v libx264 -profile:v high -pix_fmt yuv420p -g 30 -bf 0 -x264-params aud=1:repeat-headers=1 -threads 1 -f h264 $2; }
 make m.mp4 498x1080 green 3; phone m.mp4 phone.h264
 make w.mp4 1080x498 orange 3; phone w.mp4 wide.h264
+# one whole picture at the start only, as an iPhone sends it
+ffmpeg -y -loglevel error -i m.mp4 -an -c:v libx264 -profile:v high -pix_fmt yuv420p -g 9999 -sc_threshold 0 -bf 0 -x264-params aud=1:repeat-headers=1 -threads 1 -f h264 once.h264
+ffmpeg -y -loglevel error -f lavfi -i "color=black:s=498x1080:r=30:d=3" -c:v libx264 -profile:v high -pix_fmt yuv420p -g 9999 -bf 0 -x264-params aud=1:repeat-headers=1 -threads 1 -f h264 black.h264
