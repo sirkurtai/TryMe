@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1d2b2a">
+<title>Ortak Tarayıcı</title>
+<link rel="icon" href="simge.png">
+<link rel="apple-touch-icon" href="simge.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="sahne"><canvas id="tuval"></canvas><i id="imlec"></i><div id="bos" hidden><p>Adres çubuğuna bir site ya da arama yaz.</p></div><div id="yuk"></div></main>
+
+<div id="zeka"><span id="zekaYazi">Yapay zekâ bekliyor</span><button id="durakBtn">Duraklat</button></div>
+
+<footer id="cubuk">
+  <button id="geri" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="adres"><span id="adresYazi">Ara veya adres yaz</span></button>
+  <button id="klavye" aria-label="Yazı yaz"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></button>
+  <button id="sekmeBtn" aria-label="Sekmeler"><b id="sekmeSay">1</b></button>
+  <button id="menuBtn" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+</footer>
+
+<form id="adresForm" class="giris" hidden>
+  <input id="adresGir" type="text" inputmode="url" enterkeyhint="go" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Adres" placeholder="Ara veya adres yaz">
+  <button type="submit" class="ana">Git</button>
+</form>
+
+<form id="yaziForm" class="giris" hidden autocomplete="off">
+  <label id="yaziAd" for="yaziGir"></label>
+  <div class="satir"><span id="yaziYer"></span></div>
+  <div class="satir"><button type="button" id="yaziKapat">Kapat</button><button type="button" id="yaziSil">Temizle</button><button type="button" id="yaziKoy">Yaz</button><button type="submit" class="ana">Yaz ve gir</button></div>
+</form>
+
+<div id="ortu" hidden></div>
+<section id="panel" role="dialog" aria-modal="true" hidden></section>
+<div id="bildirim" role="status"></div>
+
+<section id="kapi" hidden>
+  <form id="kapiForm"><h1>Ortak Tarayıcı</h1><p id="kapiYazi">Anahtarını gir.</p>
+  <input id="kapiGir" type="password" autocomplete="current-password" aria-label="Anahtar"><button class="ana">Aç</button></form>
+</section>
+<script src="uygulama.js"></script>
+</body>
+</html>

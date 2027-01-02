@@ -1,0 +1,10 @@
+{
+  "name": "Ortak Tarayıcı",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "features": { "ghcr.io/devcontainers/features/github-cli:1": {} },
+  "forwardPorts": [8080],
+  "portsAttributes": { "8080": { "label": "Ortak Tarayıcı", "onAutoForward": "silent" } },
+  "postCreateCommand": "bash tarayici/kur.sh",
+  "postStartCommand": "bash tarayici/baslat.sh",
+  "postAttachCommand": "bash tarayici/baglan.sh"
+}
