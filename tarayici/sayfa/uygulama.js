@@ -4,9 +4,12 @@ const sahne = $('sahne'), tuval = $('tuval'), ciz = tuval.getContext('2d');
 let ws, D = { sekmeler: [] }, zekaAnahtari = '', durak = false, gunluk = [], odak = null, deneme = 0, yukKimlik = null, secilenDosya = null;
 const sakla = { al: k => { try { return localStorage.getItem(k); } catch { return null; } }, koy: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
 
-// Anahtar bağlantının # bölümünden gelir; sunucu kayıtlarına düşmez, adres çubuğundan da silinir.
-let anahtar = new URLSearchParams(location.hash.slice(1)).get('a');
-if (anahtar) { sakla.koy('anahtar', anahtar); history.replaceState(null, '', '/'); } else anahtar = sakla.al('anahtar');
+// Anahtar bağlantının # bölümündedir; sunucu kayıtlarına düşmez. Adreste kalır ki sayfa ana ekrana
+// eklenince ya da başka tarayıcıya kopyalanınca yeniden sorulmasın (her tarayıcının hafızası ayrıdır).
+const tamAdres = () => `${location.origin}/#a=${encodeURIComponent(anahtar)}`;
+function anahtarKoy(a) { anahtar = a; sakla.koy('anahtar', a); history.replaceState(null, '', a ? tamAdres() : '/'); }
+let anahtar = new URLSearchParams(location.hash.slice(1)).get('a') || sakla.al('anahtar');
+if (anahtar) anahtarKoy(anahtar);
 
 const el = (tag, o = {}, ...c) => { const e = Object.assign(document.createElement(tag), o); e.append(...c); return e; };
 const yolla = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
@@ -14,7 +17,7 @@ function bildir(m, ms = 4500) { const d = el('div', { textContent: m }); $('bild
 
 /* ---------- bağlantı ---------- */
 function baglan() {
-  if (!anahtar) return kapi('Anahtarını gir.');
+  if (!anahtar) return kapi('Anahtar, GitHub sayfasında HAZIR yazısının altındaki “Anahtar sorarsa” satırında.');
   if (ws && ws.readyState < 2) return;
   const w = ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/canli');
   w.binaryType = 'blob';
@@ -22,20 +25,21 @@ function baglan() {
   w.onmessage = e => { if (w !== ws) return; if (typeof e.data !== 'string') return kare(e.data); gelen(JSON.parse(e.data)); };
   w.onclose = e => {
     if (w !== ws) return;
-    if (e.code === 4003) { sakla.koy('anahtar', null); anahtar = null; return kapi('Anahtar yanlış. Yeniden gir.'); }
+    if (e.code === 4003) { anahtarKoy(null); return kapi('Anahtar yanlış. Yeniden gir.'); }
     zekaYaz('Bağlantı koptu, yeniden bağlanıyor…');
     setTimeout(baglan, Math.min(8000, 700 * 2 ** deneme++));
   };
 }
 function kapi(m) { $('kapi').hidden = false; $('kapiYazi').textContent = m; }
-$('kapiForm').onsubmit = e => { e.preventDefault(); anahtar = $('kapiGir').value.trim(); if (!anahtar) return; sakla.koy('anahtar', anahtar); $('kapi').hidden = true; $('kapiGir').value = ''; baglan(); };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { deneme = 0; if (!ws || ws.readyState > 1) baglan(); } });
+$('kapiForm').onsubmit = e => { e.preventDefault(); const a = $('kapiGir').value.trim(); if (!a) return; anahtarKoy(a); $('kapi').hidden = true; $('kapiGir').value = ''; baglan(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { deneme = 0; if (!ws || ws.readyState > 1) baglan(); else boyut(true); } });
 
 function gelen(m) {
   if (m.t === 'hosgeldin') { deneme = 0; zekaAnahtari = m.zeka; gunluk = m.gunluk; durak = m.durak; zekaCiz(); boyut(true); }
   else if (m.t === 'durum') { const once = D.aktif; D = m; if (once !== m.aktif) yakin(1, 0, 0); cubukCiz(); }
   else if (m.t === 'zeka') { gunluk.push(m); if (gunluk.length > 60) gunluk.shift(); zekaCiz(); }
   else if (m.t === 'durak') { durak = m.durak; zekaCiz(); }
+  else if (m.t === 'olcu') { if (!document.hidden) boyut(true); }
   else if (m.t === 'bilgi') bildir(m.m);
   else if (m.t === 'odak') odakla(m.o);
   else if (m.t === 'imlec') imlec(m.x, m.y);
@@ -88,6 +92,8 @@ sahne.addEventListener('pointerdown', e => {
   if (!e.isPrimary && P.size === 0) return;
   try { sahne.setPointerCapture(e.pointerId); } catch {}
   cancelAnimationFrame(atalet);
+  // Başka bir cihaz ekranı kendi ölçüsüne almışsa ilk dokunuş ölçüyü geri alır.
+  if (P.size === 0 && !D.masaustu && $('panel').hidden && Math.abs(D.gw - sahne.clientWidth) > 1) return boyut(true);
   const k = konum(e); P.set(e.pointerId, k);
   if (P.size === 1) {
     g = { tur: 'bekle', bas: k, son: k, z: performance.now(), vx: 0, vy: 0 };
@@ -196,6 +202,7 @@ $('menuBtn').onclick = function menu() {
   const kal = el('div', { className: 'uclu' }, ...[['az', 'Az veri'], ['normal', 'Normal'], ['net', 'Net']].map(([a, y]) =>
     el('button', { textContent: y, className: a === k ? 'secili' : '', onclick: () => { sakla.koy('kalite', a); yolla({ t: 'gorunum', kalite: a }); menu(); } })));
   panel('menu', oge('Yapay zekâyı bağla', 'Claude ve ChatGPT için bağlantılar', bagla),
+    oge('Başka tarayıcıda aç', 'Chrome, Safari ya da iPad için bağlantıyı kopyalar', async () => { try { await navigator.clipboard.writeText(tamAdres()); bildir('Kopyalandı. Diğer tarayıcının adres çubuğuna yapıştır.'); kapat(); } catch { bildir('Kopyalanamadı.'); } }),
     oge('Yenile', '', () => { yolla({ t: 'yenile' }); kapat(); }), oge('İleri', '', () => { yolla({ t: 'ileri' }); kapat(); }),
     oge(D.masaustu ? 'Telefon görünümüne geç' : 'Masaüstü görünümüne geç', '', () => { yakin(1, 0, 0); yolla({ t: 'gorunum', masaustu: !D.masaustu }); kapat(); }),
     el('h3', { textContent: 'Görüntü' }), el('p', { textContent: 'İnternet yavaşsa “Az veri” seç.' }), kal);

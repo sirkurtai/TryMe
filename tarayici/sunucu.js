@@ -113,7 +113,7 @@ ws.on('connection', (w, ist) => {
     sonKullanim();
     sira = sira.then(() => islem(m)).catch(e => yolla(w, { t: 'bilgi', m: String(e.message).split('\n')[0].slice(0, 200) }));
   });
-  w.on('close', () => { clearTimeout(sure); odakZ.forEach(clearTimeout); if (kisiler.delete(w)) T.izle(kisiler.size).catch(() => {}); });
+  w.on('close', () => { clearTimeout(sure); odakZ.forEach(clearTimeout); if (kisiler.delete(w)) { T.izle(kisiler.size).catch(() => {}); herkese({ t: 'olcu' }); } });
 
   async function islem(m) {
     const s = x => Number.isFinite(+x) ? +x : 0;

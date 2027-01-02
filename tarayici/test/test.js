@@ -41,6 +41,9 @@ try {
   ok('yanlış anahtar içeri alınmıyor', await t.locator('#kapi').isVisible());
   await t.fill('#kapiGir', A); await t.click('#kapiForm button'); await bekle(1200);
   ok('doğru anahtarla açılıyor', !(await t.locator('#kapi').isVisible()));
+  const t2 = await (await b.newContext()).newPage(); await t2.goto(t.url()); await bekle(1000);
+  ok('adres başka tarayıcıda anahtar sormadan açılıyor', !(await t2.locator('#kapi').isVisible())); await t2.close(); await bekle(900);
+  ok('diğer tarayıcı kapanınca ekran ölçüsü geri geliyor', await t.evaluate(() => D.gw === sahne.clientWidth));
   const zk = await t.evaluate(() => zekaAnahtari);
 
   const ai = async kim => { const k = new Client({ name: 'deneme', version: '1' }); await k.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${PORT}/mcp/${kim}/${zk}`))); return k; };

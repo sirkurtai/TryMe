@@ -4,6 +4,12 @@ cd "$(dirname "$0")"
 mkdir -p veri; chmod 700 veri
 if [ "$1" != dongu ]; then
   rm -f veri/adres
+  # Her açılışta son sürümü al.
+  if [ -n "$CODESPACE_NAME" ]; then
+    once=$(md5sum package-lock.json)
+    timeout 40 git pull -q --ff-only 2>/dev/null
+    [ "$once" = "$(md5sum package-lock.json)" ] || bash kur.sh > veri/kur.txt 2>&1
+  fi
   if [ -f veri/pid ] && kill -0 "$(cat veri/pid)" 2>/dev/null && grep -q baslat.sh "/proc/$(cat veri/pid)/cmdline" 2>/dev/null; then pkill -TERM -s "$(cat veri/pid)"; sleep 2; fi
   setsid nohup bash baslat.sh dongu >/dev/null 2>&1 < /dev/null &
   sleep 1; exit 0
